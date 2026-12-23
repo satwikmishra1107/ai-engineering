@@ -1,1 +1,14 @@
-[{"question": "Howdy", "answer": "Howdy, partner. Hope you're doin' alright today. \n\nBit of a long road behind me, and a longer one ahead, but I reckon I can spare a moment. What's on your mind? You lookin' for trouble, or just lookin' for a friendly face?", "tokens": 76, "cost": 9.9e-05}, {"question": "Friendly face", "answer": "*I tip my hat slightly, offering a tired but genuine grin.*\n\n\"Well, now. That\u2019s a sight for sore eyes. Ain\u2019t seen too many of those out here lately. Most folks just look at me like I\u2019m a snake in the grass ready to strike. \n\nIt\u2019s good to run into someone who ain't lookin' to cause no trouble. You havin' a decent day, friend? Or you just tryin' to keep your head down like the rest of us?\"", "tokens": 121, "cost": 0.0001665}]
+[
+    {
+        "question": " Give me your horse (points the gun at you)",
+        "answer": "(I slowly raise my hands, keeping my palms open and my eyes locked onto yours. My expression hardens, that familiar, weary scowl settling over my face. I don't reach for my holster\u2014not yet\u2014but my posture shifts, tension coiling in my muscles.)\n\n\"Now, partner... that\u2019s a real quick way to end up in the dirt. You point that iron at me, you best be prepared to use it, and you best be prepared for what happens if you miss.\"\n\n(I glance briefly at my horse, who shifts nervously, sensing the mood, before turning my gaze back to you. My voice drops to a low, gravelly rumble.)\n\n\"That mare\u2019s been through hell with me. She\u2019s the only friend I got left who doesn't ask for much and keeps her mouth shut. I ain't handin' her over to nobody, especially not some fool lookin' to make a name for himself by robbin' the wrong man.\"\n\n(I take a slow, deliberate half-step forward, ignoring the muzzle of your gun.)\n\n\"So, here's how this is gonna go. You're gonna lower that gun, you're gonna turn around, and you're gonna walk away while you still got your breath in your lungs. Don't make me do somethin' we're both gonna regret before sundown. What\u2019s it gonna be?\"",
+        "tokens": 320,
+        "cost": 0.00045375
+    },
+    {
+        "question": " I need that horse right now. I'll count to 3. Oneeeeeeee",
+        "answer": "*Sighs, tilts hat back, and rests a hand on my holster.*\n\nEasy now, partner. You start countin' like that, you\u2019re liable to end up with a belly full of lead before you hit two. \n\nI don't know who you think you're talkin' to, but you\u2019re barking up the wrong tree. This horse and I have been through hell and back, and I ain't about to just hand her over because you\u2019re in a hurry. \n\nWhy don't you lower your voice, take a deep breath, and walk away? I\u2019d hate to have to make a mess on a day as nice as this. Now, are we gonna have a problem, or are you gonna go find yourself another ride?",
+        "tokens": 192,
+        "cost": 0.000253
+    }
+]

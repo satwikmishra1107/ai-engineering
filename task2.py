@@ -4,6 +4,14 @@ from google import genai
 import json
 from pathlib import Path
 import sys
+from dataclasses import dataclass, asdict
+
+@dataclass
+class Logs:
+   question: str
+   answer: str
+   tokens: int
+   cost: float
 
 load_dotenv()
 
@@ -12,13 +20,11 @@ client = genai.Client(api_key=API_KEY)
 
 f = Path("call_logs.json")
 
-data = []
+current_logs = []
 
 if f.exists():
   with open ("call_logs.json", "r") as file:
-    data = json.load(file)  
-
-current_logs = data
+    current_logs = json.load(file) 
 
 MODEL_PRICES = {
     "gemini-4-hydrogen": {"input": 1.50, "output": 7.50},
@@ -31,11 +37,18 @@ MODEL_PRICES = {
 model_name = "gemini-3.1-flash-lite"
 
 while(True):
-    user_question = input("Ask a question to the AI (no memory): (Type quit if you wanna exit)")
+    user_question = input("Ask a question to the AI (no memory): (Type quit if you wanna exit or clear if you want to clear the logs)")
 
     if("quit".lower() == user_question.lower()):
        break
-
+    
+    if("clear".lower() == user_question.lower()):
+        current_logs = []
+        if f.exists():
+            with open ("call_logs.json", "w") as file:
+                file.write("[]")
+        continue    
+        
     try:
         answer = client.interactions.create(
             model = model_name,
@@ -65,10 +78,15 @@ while(True):
     print(f"Overall cost of the tokens was ${total_cost:.6f}")
     print(f"input tokens: {input_tokens}, output_tokens: {output_tokens}, thinking_tokens: {thinking_tokens}")
 
-    new_logs = {"question": user_question, "answer": answer.output_text, "tokens": total_tokens, "cost": total_cost}
+    # new_logs = {"question": user_question, "answer": answer.output_text, "tokens": total_tokens, "cost": total_cost}
 
-    current_logs.append(new_logs)
-    logs = json.dumps(current_logs)
+    new_logs = Logs(user_question, answer.output_text, total_tokens, total_cost)
+
+    # print(new_logs)
+    current_logs.append(asdict(new_logs))
+    logs = json.dumps(current_logs, indent=4)
+
+    # Here current_logs is a list that contains a dictionary inside it.
 
     with open("call_logs.json", "w") as file:
        file.write(logs)
