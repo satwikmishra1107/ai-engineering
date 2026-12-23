@@ -10,13 +10,14 @@ class Message:
     content: str
     tokens: int
 
-f = Path("chat_logs.json")
+curr_path = Path(__file__).parent
+f = Path(f"{curr_path}/chat_logs.json")
 
 if not f.exists():
     print("File not found. Exiting...")
     sys.exit(1)
 
-with open("chat_logs.json", "r") as file:          # Learnt about importing a JSON
+with open(f, "r") as file:          # Learnt about importing a JSON
     data = json.load(file)
 
 # print(data)
@@ -58,11 +59,11 @@ print(find_messages(messageList, 'Rag'))
 
 # Remember that formatted strings are only for building string. Like JSON here should be a real json to operate json.dumps()
 
-def dump_json(messageList: list[Message], total_tokens: int, token_distribution: dict, filename: str = "summary.json") -> None:     # parameters with default go to the end
+def dump_json(messageList: list[Message], total_tokens: int, token_distribution: dict, filename: str = f"{curr_path}/summary.json") -> None:     # parameters with default go to the end
     json_summary = json.dumps({"total_message_count" : len(messageList), "total_tokens" : total_tokens, "token_distribution" : token_distribution}, indent = 4)
     with open(filename, "w") as file:
         file.write(json_summary)
 
 # The return type of a file write is void basically
 
-dump_json(messageList, totalTokens, tokenCount, "summary.json")
+dump_json(messageList, totalTokens, tokenCount, f"{curr_path}/summary.json")

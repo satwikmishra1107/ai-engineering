@@ -1,6 +1,6 @@
 {
     "total_message_count": 5,
-    "total_tokens": 9990,
+    "total_tokens": 29,
     "token_distribution": {
         "user": 9,
         "assistant": 17,

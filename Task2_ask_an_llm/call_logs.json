@@ -10,5 +10,11 @@
         "answer": "*Sighs, tilts hat back, and rests a hand on my holster.*\n\nEasy now, partner. You start countin' like that, you\u2019re liable to end up with a belly full of lead before you hit two. \n\nI don't know who you think you're talkin' to, but you\u2019re barking up the wrong tree. This horse and I have been through hell and back, and I ain't about to just hand her over because you\u2019re in a hurry. \n\nWhy don't you lower your voice, take a deep breath, and walk away? I\u2019d hate to have to make a mess on a day as nice as this. Now, are we gonna have a problem, or are you gonna go find yourself another ride?",
         "tokens": 192,
         "cost": 0.000253
+    },
+    {
+        "question": " Beautiful day isn't it?",
+        "answer": "It sure is. Hard to believe things can be this quiet out here, given the trouble that usually follows us around. \n\nMakes you want to just sit for a spell, let the horse graze, and forget about Dutch\u2019s plans or the Pinkertons for a minute. But... peace never lasts long in our line of work. \n\nYou findin' some peace out here, at least? Or are you just passing through?",
+        "tokens": 107,
+        "cost": 0.00013925
     }
 ]

@@ -7,8 +7,8 @@ I'm a software developer learning AI engineering by building. Each task adds one
 | # | Task | What it covers | Status |
 |---|---|---|---|
 | 1 | Chat log analyzer | Python basics, JSON, dataclasses | Done |
-| 2 | First LLM API call | API keys, messages, tokens, cost | Next |
-| 3 | Terminal chatbot with memory | Chat history, streaming, error handling | |
+| 2 | First LLM API call | API keys, messages, tokens, cost | Done |
+| 3 | Terminal chatbot with memory | Chat history, streaming, error handling | Next |
 | 4 | Messy text to clean JSON | Prompting, structured output | |
 | 5 | Search by meaning | Embeddings, vector search | |
 | 6 | Ask questions about documents | RAG: chunking, retrieval | |
@@ -44,4 +44,33 @@ Example `summary.json`:
         "system": 3
     }
 }
+```
+
+## Task 2: Ask an LLM
+
+A terminal app that sends your questions to Gemini, which answers as Arthur Morgan from RDR2. It:
+
+- shows the tokens used and the cost of every answer
+- saves each question and answer to `call_logs.json`
+- keeps running if an API call fails
+- supports `clear` to empty the log and `quit` to exit
+
+It has no memory yet, so every question is a fresh start. That comes in Task 3.
+
+Install the packages:
+
+```bash
+pip install google-genai python-dotenv
+```
+
+Get a free API key from [Google AI Studio](https://aistudio.google.com/api-keys) and put it in a file called `.env` in the main folder:
+
+```
+API_KEY=your-key-here
+```
+
+Run it:
+
+```bash
+python .\Task2_ask_an_llm\task2.py
 ```

@@ -18,12 +18,13 @@ load_dotenv()
 API_KEY = os.getenv("API_KEY")
 client = genai.Client(api_key=API_KEY)
 
-f = Path("call_logs.json")
+curr_path = Path(__file__).parent
+f = Path(f"{curr_path}/call_logs.json")
 
 current_logs = []
 
 if f.exists():
-  with open ("call_logs.json", "r") as file:
+  with open (f, "r") as file:
     current_logs = json.load(file) 
 
 MODEL_PRICES = {
@@ -45,7 +46,7 @@ while(True):
     if("clear".lower() == user_question.lower()):
         current_logs = []
         if f.exists():
-            with open ("call_logs.json", "w") as file:
+            with open (f, "w") as file:
                 file.write("[]")
         continue    
         
@@ -88,5 +89,5 @@ while(True):
 
     # Here current_logs is a list that contains a dictionary inside it.
 
-    with open("call_logs.json", "w") as file:
+    with open(f, "w") as file:
        file.write(logs)
