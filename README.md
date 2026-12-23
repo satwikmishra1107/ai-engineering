@@ -29,7 +29,7 @@ Reads a chat log from `chat_logs.json` and:
 Run it (needs Python 3.9 or newer, no packages to install):
 
 ```bash
-python task1.py
+python .\Task1_chat_log_analyzer\task1.py
 ```
 
 Example `summary.json`:
