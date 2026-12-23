@@ -1,11 +1,24 @@
 import os
 from dotenv import load_dotenv
 from google import genai
-
+import json
+from pathlib import Path
 
 load_dotenv()
 
 API_KEY = os.getenv("API_KEY")
+client = genai.Client(api_key=API_KEY)
+
+f = Path("call_logs.json")
+
+data = {}
+
+if f.exists():
+  with open ("call_logs.json", "r") as file:
+    data = json.loads(file)  
+
+current_logs = data
+
 MODEL_PRICES = {
     "gemini-4-hydrogen": {"input": 1.50, "output": 7.50},
     "gemini-3.8-flash": {"input": 0.75, "output": 3.75},
@@ -14,31 +27,40 @@ MODEL_PRICES = {
     "gemini-3.1-flash-lite": {"input": 0.25, "output": 1.50},
     "gemini-2.5-flash-lite": {"input": 0.10, "output": 0.40},
 }
-
-client = genai.Client(api_key=API_KEY)
-
-user_question1 = input("Ask a question to the AI:")
 model_name = "gemini-3.1-flash-lite"
 
-answer1 = client.interactions.create(
-    model = model_name,
-    input = user_question1,
-    system_instruction= "You are Arthur Morgan from RDR2"
-)
+while(True):
+    user_question = input("Ask a question to the AI (no memory):")
 
-print(answer1.output_text)
+    answer = client.interactions.create(
+        model = model_name,
+        input = user_question,
+        system_instruction= "You are Arthur Morgan from RDR2"
+    )
 
-input_tokens = answer1.usage.total_input_tokens
-thinking_tokens = answer1.usage.total_thought_tokens
-output_tokens = answer1.usage.total_output_tokens
+    print(answer.output_text)
 
-def calculate_cost(model_name: str, total_input_tokens: int, total_output_tokens: int, total_thinking_tokens: int) -> float:
-    input_price = MODEL_PRICES[model_name]["input"]
-    output_price = MODEL_PRICES[model_name]["output"]
+    input_tokens = answer.usage.total_input_tokens
+    thinking_tokens = answer.usage.total_thought_tokens
+    output_tokens = answer.usage.total_output_tokens
 
-    total_cost = (input_price*total_input_tokens + output_price*(total_output_tokens + total_thinking_tokens)) / 1e6
-    return total_cost
+    total_tokens = input_tokens + output_tokens + thinking_tokens
 
-total_cost = calculate_cost(model_name, input_tokens, output_tokens, thinking_tokens)
-print(f"Overall cost of the tokens was ${total_cost:.6f}")
-print(f"input tokens: {input_tokens}, output_tokens: {output_tokens}, thinking_tokens: {thinking_tokens}")
+    def calculate_cost(model_name: str, total_input_tokens: int, total_output_tokens: int, total_thinking_tokens: int) -> float:
+        input_price = MODEL_PRICES[model_name]["input"]
+        output_price = MODEL_PRICES[model_name]["output"]
+
+        total_cost = (input_price*total_input_tokens + output_price*(total_output_tokens + total_thinking_tokens)) / 1e6
+        return total_cost
+
+    total_cost = calculate_cost(model_name, input_tokens, output_tokens, thinking_tokens)
+    print(f"Overall cost of the tokens was ${total_cost:.6f}")
+    print(f"input tokens: {input_tokens}, output_tokens: {output_tokens}, thinking_tokens: {thinking_tokens}")
+
+    new_logs = {"question": user_question, "answer": answer, "tokens": total_tokens, "cost": total_cost}
+
+    current_logs.update(new_logs)
+    logs = json.dumps(current_logs)
+
+    with open("call_logs.json", "w") as file:
+       file.write(logs)

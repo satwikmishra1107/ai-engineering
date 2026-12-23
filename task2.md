@@ -9,7 +9,7 @@ A script that asks you for a question, sends it to Gemini, prints the answer, an
 - [x] 3. Send it to the model and print the answer
 - [x] 4. Print the input tokens and output tokens
 - [x] 5. Write `calculate_cost(...)` that returns the cost in USD at the paid price
-- [ ] 6. Give the model a system instruction, so it answers in a style you choose
+- [x] 6. Give the model a system instruction, so it answers in a style you choose
 - [ ] 7. Add each call to `call_log.json`: question, answer, tokens, cost. Old entries must stay.
  
 ## Rules
