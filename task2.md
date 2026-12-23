@@ -10,16 +10,16 @@ A script that asks you for a question, sends it to Gemini, prints the answer, an
 - [x] 4. Print the input tokens and output tokens
 - [x] 5. Write `calculate_cost(...)` that returns the cost in USD at the paid price
 - [x] 6. Give the model a system instruction, so it answers in a style you choose
-- [ ] 7. Add each call to `call_log.json`: question, answer, tokens, cost. Old entries must stay.
+- [x] 7. Add each call to `call_log.json`: question, answer, tokens, cost. Old entries must stay.
  
 ## Rules
  
-- [ ] The API key never appears in your code, and `.env` never shows up in `git status`
+- [x] The API key never appears in your code, and `.env` never shows up in `git status`
 - [ ] Use a dataclass for one log entry
-- [ ] Type hints on every function
-- [ ] Use `snake_case` names
-- [ ] No crash if the API call fails. Print a clear error instead. Use `try` / `except` this time.
-- [ ] No crash if `call_log.json` doesn't exist yet
+- [x] Type hints on every function
+- [x] Use `snake_case` names
+- [x] No crash if the API call fails. Print a clear error instead. Use `try` / `except` this time.
+- [x] No crash if `call_log.json` doesn't exist yet
  
 ## Done when
  

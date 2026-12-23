@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from google import genai
 import json
 from pathlib import Path
+import sys
 
 load_dotenv()
 
@@ -11,11 +12,11 @@ client = genai.Client(api_key=API_KEY)
 
 f = Path("call_logs.json")
 
-data = {}
+data = []
 
 if f.exists():
   with open ("call_logs.json", "r") as file:
-    data = json.loads(file)  
+    data = json.load(file)  
 
 current_logs = data
 
@@ -30,13 +31,20 @@ MODEL_PRICES = {
 model_name = "gemini-3.1-flash-lite"
 
 while(True):
-    user_question = input("Ask a question to the AI (no memory):")
+    user_question = input("Ask a question to the AI (no memory): (Type quit if you wanna exit)")
 
-    answer = client.interactions.create(
-        model = model_name,
-        input = user_question,
-        system_instruction= "You are Arthur Morgan from RDR2"
-    )
+    if("quit".lower() == user_question.lower()):
+       break
+
+    try:
+        answer = client.interactions.create(
+            model = model_name,
+            input = user_question,
+            system_instruction= "You are Arthur Morgan from RDR2"
+        )
+    except Exception as e:
+       print(f"Something went wrong: {e}")
+       continue
 
     print(answer.output_text)
 
@@ -57,9 +65,9 @@ while(True):
     print(f"Overall cost of the tokens was ${total_cost:.6f}")
     print(f"input tokens: {input_tokens}, output_tokens: {output_tokens}, thinking_tokens: {thinking_tokens}")
 
-    new_logs = {"question": user_question, "answer": answer, "tokens": total_tokens, "cost": total_cost}
+    new_logs = {"question": user_question, "answer": answer.output_text, "tokens": total_tokens, "cost": total_cost}
 
-    current_logs.update(new_logs)
+    current_logs.append(new_logs)
     logs = json.dumps(current_logs)
 
     with open("call_logs.json", "w") as file:
