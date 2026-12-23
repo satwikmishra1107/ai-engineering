@@ -1,0 +1,8 @@
+[
+  {"id": 1, "role": "user", "content": "What is RAG?", "tokens": 5},
+  {"id": 2, "role": "assistant", "content": "RAG means retrieval augmented generation.", "tokens": 9},
+  {"id": 3, "role": "user", "content": "Give an example", "tokens": 4},
+  {"id": 4, "role": "assistant", "content": "A bot that searches your docs first.", "tokens": 8},
+  {"id": 5, "role": "system", "content": "Be concise.", "tokens": 3},
+  {"id": 6, "role": "user", "content": "", "tokens": 0}
+]
